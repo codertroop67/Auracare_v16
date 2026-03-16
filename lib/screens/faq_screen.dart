@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:myapp/screens/home_screen.dart';
 import 'package:myapp/screens/settings_screen.dart';
 import 'package:myapp/text.dart';
@@ -51,20 +52,20 @@ class _FAQScreenState extends State<FAQScreen> {
         elevation: 8.0,
         shadowColor: Colors.black.withAlpha(128),
         automaticallyImplyLeading: false,
-        shape: const RoundedRectangleBorder(
+        shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.only(
-            bottomLeft: Radius.circular(20.0),
-            bottomRight: Radius.circular(20.0),
+            bottomLeft: Radius.circular(20.0.r),
+            bottomRight: Radius.circular(20.0.r),
           ),
         ),
         title: Center(
           child: Text(
             appTexts.frequentlyAskedQuestions,
-            style: const TextStyle(
+            style: TextStyle(
               fontFamily: 'Poppins',
               color: Colors.white,
               fontWeight: FontWeight.bold,
-              fontSize: 22,
+              fontSize: 22.sp,
             ),
           ),
         ),
@@ -72,7 +73,7 @@ class _FAQScreenState extends State<FAQScreen> {
       body: SafeArea(
         child: SingleChildScrollView(
           child: Padding(
-            padding: const EdgeInsets.all(16.0),
+            padding: EdgeInsets.all(16.0.w),
             child: Image.asset('assets/images/infographic.png'),
           ),
         ),

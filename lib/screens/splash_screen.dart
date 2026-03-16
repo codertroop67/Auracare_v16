@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:myapp/text.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -46,13 +47,11 @@ class _SplashScreenState extends State<SplashScreen>
         Navigator.pushReplacementNamed(context, '/home');
       },
       child: Scaffold(
-        body: LayoutBuilder(
-          builder: (context, constraints) {
-            final isTablet = constraints.maxWidth > 600;
-            final logoHeight = isTablet ? 500.0 : 400.0;
-            final iconSize = isTablet ? 80.0 : 60.0;
-            final fontSize = isTablet ? 22.0 : 18.0;
-
+        body: ScreenUtilInit(
+          designSize: const Size(360, 690),
+          minTextAdapt: true,
+          splitScreenMode: true,
+          builder: (context, child) {
             return Container(
               decoration: const BoxDecoration(
                 image: DecorationImage(
@@ -64,8 +63,9 @@ class _SplashScreenState extends State<SplashScreen>
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Image.asset('assets/images/AuraCare_logo.png', height: logoHeight),
-                    const SizedBox(height: 50),
+                    Image.asset('assets/images/AuraCare_logo.png',
+                        height: 400.h),
+                    SizedBox(height: 50.h),
                     FadeTransition(
                       opacity: _fadeAnimation,
                       child: ScaleTransition(
@@ -74,15 +74,15 @@ class _SplashScreenState extends State<SplashScreen>
                           children: [
                             Icon(
                               Icons.touch_app,
-                              size: iconSize,
+                              size: 60.sp,
                               color: Colors.white.withAlpha(128),
                             ),
-                            const SizedBox(height: 10),
+                            SizedBox(height: 10.h),
                             Text(
                               appTexts.tapToContinue,
                               style: TextStyle(
                                 color: Colors.white.withAlpha(204),
-                                fontSize: fontSize,
+                                fontSize: 18.sp,
                               ),
                             ),
                           ],

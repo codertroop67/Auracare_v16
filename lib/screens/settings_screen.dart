@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
 import 'package:myapp/classes.dart';
 import 'package:myapp/locale_provider.dart';
@@ -24,9 +25,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
   String _phoneNumber = '';
 
   @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    _selectedLocale ??= Provider.of<LocaleProvider>(context).locale;
+  void initState() {
+    super.initState();
+    _selectedLocale = Provider.of<LocaleProvider>(context, listen: false).locale;
   }
 
   void _onItemTapped(int index) {
@@ -46,13 +47,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
       case 1:
         Navigator.pushReplacement(
           context,
-          MaterialPageRoute(
-              builder: (context) =>
-                  const HomeScreen()), // Navigate to Fall Detection screen
+          MaterialPageRoute(builder: (context) => const HomeScreen()),
         );
         break;
       case 2:
-        // Already on Settings screen
         break;
     }
   }
@@ -63,44 +61,51 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final themeProvider = Provider.of<ThemeProvider>(context);
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF3E5F5), // Light purple background
+      backgroundColor: const Color(0xFFF3E5F5),
       appBar: AppBar(
         backgroundColor: Theme.of(context).appBarTheme.backgroundColor,
         elevation: 8.0,
         shadowColor: Colors.black.withAlpha(128),
         automaticallyImplyLeading: false,
-        shape: const RoundedRectangleBorder(
+        shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.only(
-            bottomLeft: Radius.circular(20.0),
-            bottomRight: Radius.circular(20.0),
+            bottomLeft: Radius.circular(20.0.r),
+            bottomRight: Radius.circular(20.0.r),
           ),
         ),
-        title: const Center(
+        title: Center(
           child: Text(
             'Settings',
             style: TextStyle(
-              fontSize: 24,
+              fontSize: 24.sp,
               fontWeight: FontWeight.bold,
               color: Colors.white,
             ),
           ),
         ),
       ),
-      body: ListView(
-        padding: const EdgeInsets.all(16.0),
-        children: [
-          _buildSectionHeader(context, 'Appearance'),
-          _buildDarkModeTile(context, themeProvider, appTexts),
-          const Divider(height: 30),
-          _buildSectionHeader(context, 'Language'),
-          _buildLanguageSelection(context),
-          const Divider(height: 30),
-          _buildSectionHeader(context, 'Emergency Countdown'),
-          _buildCountdownSlider(context),
-          const Divider(height: 30),
-          _buildSectionHeader(context, 'Emergency Contacts'),
-          _buildEmergencyContacts(context),
-        ],
+      body: ScreenUtilInit(
+        designSize: const Size(360, 690),
+        minTextAdapt: true,
+        splitScreenMode: true,
+        builder: (context, child) {
+          return ListView(
+            padding: EdgeInsets.all(16.0.w),
+            children: [
+              _buildSectionHeader(context, 'Appearance'),
+              _buildDarkModeTile(context, themeProvider, appTexts),
+              Divider(height: 30.h),
+              _buildSectionHeader(context, 'Language'),
+              _buildLanguageSelection(context),
+              Divider(height: 30.h),
+              _buildSectionHeader(context, 'Emergency Countdown'),
+              _buildCountdownSlider(context),
+              Divider(height: 30.h),
+              _buildSectionHeader(context, 'Emergency Contacts'),
+              _buildEmergencyContacts(context),
+            ],
+          );
+        },
       ),
       bottomNavigationBar: BottomNavBar(
         selectedIndex: _selectedIndex,
@@ -111,13 +116,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   Widget _buildSectionHeader(BuildContext context, String title) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8.0),
+      padding: EdgeInsets.symmetric(vertical: 8.0.h),
       child: Text(
         title,
-        style: const TextStyle(
-          fontSize: 18,
+        style: TextStyle(
+          fontSize: 18.sp,
           fontWeight: FontWeight.bold,
-          color: Color(0xFF4A148C), // Darker purple for headers
+          color: const Color(0xFF4A148C),
         ),
       ),
     );
@@ -128,9 +133,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
     bool isDarkMode = themeProvider.themeMode == ThemeMode.dark;
 
     return SwitchListTile(
-      title: const Text(
+      title: Text(
         'Dark Mode',
-        style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+        style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w500),
       ),
       secondary: Icon(Icons.dark_mode, color: Colors.grey[600]),
       value: isDarkMode,
@@ -149,13 +154,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
         return RadioListTile<Locale>(
           title: Row(
             children: [
-              Image.asset(language.flag, width: 30, height: 30),
-              const SizedBox(width: 16),
+              Image.asset(language.flag, width: 30.w, height: 30.h),
+              SizedBox(width: 16.w),
               Expanded(
                 child: Text(
                   language.name,
-                  style: const TextStyle(
-                      fontSize: 16, fontWeight: FontWeight.w500),
+                  style: TextStyle(
+                      fontSize: 16.sp, fontWeight: FontWeight.w500),
                 ),
               ),
             ],
@@ -183,10 +188,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16.0),
+          padding: EdgeInsets.symmetric(horizontal: 16.0.w),
           child: Text(
             'Countdown: ${settingsProvider.countdownDuration.toInt()} seconds',
-            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+            style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w500),
           ),
         ),
         Slider(
@@ -212,6 +217,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       children: [
         ListView.builder(
           shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
           itemCount: settingsProvider.contacts.length,
           itemBuilder: (context, index) {
             final contact = settingsProvider.contacts[index];
@@ -252,38 +258,43 @@ class _SettingsScreenState extends State<SettingsScreen> {
       builder: (BuildContext context) {
         return AlertDialog(
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(20.r),
           ),
           title: const Text('Add Contact'),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              TextField(
-                controller: _nameController,
-                decoration: const InputDecoration(
-                  labelText: 'Name',
-                  hintText: 'Enter name',
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.all(Radius.circular(10.0)),
+          content: SizedBox(
+            width: double.maxFinite,
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  TextField(
+                    controller: _nameController,
+                    decoration: InputDecoration(
+                      labelText: 'Name',
+                      hintText: 'Enter name',
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.all(Radius.circular(10.0.r)),
+                      ),
+                    ),
                   ),
-                ),
-              ),
-              const SizedBox(height: 16),
-              IntlPhoneField(
-                decoration: const InputDecoration(
-                  labelText: 'Phone Number',
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.all(Radius.circular(10.0)),
+                  SizedBox(height: 16.h),
+                  IntlPhoneField(
+                    decoration: InputDecoration(
+                      labelText: 'Phone Number',
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.all(Radius.circular(10.0.r)),
+                      ),
+                    ),
+                    initialCountryCode: 'US',
+                    onChanged: (phone) {
+                      setState(() {
+                        _phoneNumber = phone.completeNumber;
+                      });
+                    },
                   ),
-                ),
-                initialCountryCode: 'US',
-                onChanged: (phone) {
-                  setState(() {
-                    _phoneNumber = phone.completeNumber;
-                  });
-                },
+                ],
               ),
-            ],
+            ),
           ),
           actions: [
             TextButton(

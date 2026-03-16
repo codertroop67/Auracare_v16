@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:myapp/screens/faq_screen.dart';
 import 'package:myapp/screens/memory_game/memory_game_theme_screen.dart';
+import 'package:myapp/screens/reminder_screen.dart';
 import 'package:myapp/screens/settings_screen.dart';
 import 'package:myapp/screens/sos_screen.dart';
 import 'package:myapp/text.dart';
@@ -53,10 +55,10 @@ class _HomeScreenState extends State<HomeScreen> {
         elevation: 8.0,
         shadowColor: Colors.black.withAlpha(128),
         automaticallyImplyLeading: false,
-        shape: const RoundedRectangleBorder(
+        shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.only(
-            bottomLeft: Radius.circular(20.0),
-            bottomRight: Radius.circular(20.0),
+            bottomLeft: Radius.circular(20.0.r),
+            bottomRight: Radius.circular(20.0.r),
           ),
         ),
         title: Row(
@@ -65,16 +67,16 @@ class _HomeScreenState extends State<HomeScreen> {
           children: [
             Image.asset(
               'assets/images/Aura_logo_home.png',
-              height: 70,
+              height: 70.h,
             ),
-            const SizedBox(width: 8),
+            SizedBox(width: 8.w),
             Text(
               appTexts.auraCare,
-              style: const TextStyle(
+              style: TextStyle(
                 fontFamily: 'Poppins',
                 color: Colors.white,
                 fontWeight: FontWeight.bold,
-                fontSize: 22,
+                fontSize: 22.sp,
               ),
             ),
           ],
@@ -84,12 +86,15 @@ class _HomeScreenState extends State<HomeScreen> {
             onPressed: () {
               Navigator.pushNamed(context, '/info');
             },
-            icon: Image.asset('assets/images/info_icon.png', height: 30),
+            icon: Image.asset('assets/images/info_icon.png', height: 30.h),
           ),
         ],
       ),
-      body: LayoutBuilder(
-        builder: (context, constraints) {
+      body: ScreenUtilInit(
+          designSize: const Size(360, 690),
+          minTextAdapt: true,
+          splitScreenMode: true,
+        builder: (context, child) {
           return Container(
             color: Theme.of(context).scaffoldBackgroundColor,
             child: Column(
@@ -98,24 +103,24 @@ class _HomeScreenState extends State<HomeScreen> {
                   child: Container(
                     decoration: BoxDecoration(
                       color: Theme.of(context).scaffoldBackgroundColor,
-                      borderRadius: const BorderRadius.only(
-                        topLeft: Radius.circular(30.0),
-                        topRight: Radius.circular(30.0),
+                      borderRadius: BorderRadius.only(
+                        topLeft: Radius.circular(30.0.r),
+                        topRight: Radius.circular(30.0.r),
                       ),
                     ),
                     child: Center(
                       child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 10.0,
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 10.0.w,
                           vertical: 0.0,
                         ),
                         child: GridView.count(
                           shrinkWrap: true,
                           physics: const NeverScrollableScrollPhysics(),
-                          crossAxisCount: constraints.maxWidth > 600 ? 3 : 2,
-                          crossAxisSpacing: 15.0,
-                          mainAxisSpacing: 15.0,
-                          childAspectRatio: constraints.maxWidth > 600
+                          crossAxisCount: ScreenUtil().screenWidth > 600 ? 3 : 2,
+                          crossAxisSpacing: 15.0.w,
+                          mainAxisSpacing: 15.0.h,
+                          childAspectRatio: ScreenUtil().screenWidth > 600
                               ? 1
                               : 1.1,
                           children: List.generate(6, (index) {
@@ -123,38 +128,38 @@ class _HomeScreenState extends State<HomeScreen> {
                               {
                                 'image': 'assets/images/Reminder.png',
                                 'label': appTexts.reminder,
-                                'route': null,
-                                'color': Colors.blue,
+                                'route': '/reminders',
+                                'color': Colors.purple.shade100,
                               },
                               {
                                 'image': 'assets/images/AI_Chat.png',
                                 'label': appTexts.aiChat,
                                 'route': null,
-                                'color': Colors.purple,
+                                'color': Colors.purple.shade100,
                               },
                               {
                                 'image': 'assets/images/Health.png',
                                 'label': appTexts.healthCare,
                                 'route': null,
-                                'color': Colors.green,
+                                'color': Colors.purple.shade100,
                               },
                               {
                                 'image': 'assets/images/Music.png',
                                 'label': appTexts.music,
                                 'route': null,
-                                'color': Colors.orange,
+                                'color': Colors.purple.shade100,
                               },
                               {
                                 'image': 'assets/images/Game.png',
                                 'label': appTexts.game,
                                 'route': '/memory_game_theme',
-                                'color': Colors.red,
+                                'color': Colors.purple.shade100,
                               },
                               {
                                 'image': 'assets/images/SOS.png',
                                 'label': 'Emergency',
                                 'route': '/sos',
-                                'color': Colors.red,
+                                'color': Colors.purple.shade100,
                               },
                             ];
                             return _buildGridItem(
@@ -164,7 +169,6 @@ class _HomeScreenState extends State<HomeScreen> {
                               index,
                               items[index]['color']! as Color,
                               route: items[index]['route'] as String?,
-                              constraints: constraints,
                             );
                           }),
                         ),
@@ -191,11 +195,10 @@ class _HomeScreenState extends State<HomeScreen> {
     int index,
     Color color, {
     String? route,
-    required BoxConstraints constraints,
   }) {
-    final isTablet = constraints.maxWidth > 600;
-    final imageHeight = isTablet ? 120.0 : 90.0;
-    final fontSize = isTablet ? 18.0 : 15.0;
+    final isTablet = ScreenUtil().screenWidth > 600;
+    final imageHeight = isTablet ? 120.0.h : 90.0.h;
+    final fontSize = isTablet ? 18.0.sp : 15.0.sp;
 
     return MouseRegion(
       onEnter: (_) => setState(() => _hoveredIndex = index),
@@ -215,18 +218,23 @@ class _HomeScreenState extends State<HomeScreen> {
                 context,
                 MaterialPageRoute(builder: (context) => const MemoryGameThemeScreen()),
               );
+            } else if (route == '/reminders') {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const ReminderScreen()),
+              );
             } else if (route != null) {
               Navigator.pushNamed(context, route);
             }
           },
-          borderRadius: BorderRadius.circular(20.0),
+          borderRadius: BorderRadius.circular(20.0.r),
           child: Card(
             elevation: 8.0,
-            shadowColor: Theme.of(context).shadowColor.withAlpha(77),
+            shadowColor: color.withAlpha(128),
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(20.0),
+              borderRadius: BorderRadius.circular(20.0.r),
             ),
-            color: Theme.of(context).cardColor,
+            color: color,
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -235,13 +243,14 @@ class _HomeScreenState extends State<HomeScreen> {
                   height: imageHeight,
                   fit: BoxFit.contain,
                 ),
-                const SizedBox(height: 5.0),
+                SizedBox(height: 5.0.h),
                 Text(
                   label,
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                     fontWeight: FontWeight.bold,
                     fontSize: fontSize,
+                    color: Colors.black,
                   ),
                 ),
               ],
