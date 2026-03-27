@@ -2,20 +2,19 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:myapp/text.dart';
 import 'package:showcaseview/showcaseview.dart';
-import 'package:myapp/widgets/tutorial_button.dart';
 import 'package:myapp/screens/memory_game/widgets/level_complete_dialog.dart';
 import 'package:myapp/screens/memory_game/memory_game_theme_screen.dart';
 
 class MemoryGameDialog extends StatefulWidget {
   final Map<String, dynamic> theme;
-  final List<GlobalKey> showcaseKeys;
+  final bool showTutorialOnLoad;
 
   const MemoryGameDialog({
     super.key,
     required this.theme,
-    required this.showcaseKeys,
+    this.showTutorialOnLoad = false,
   });
 
   @override
@@ -33,6 +32,7 @@ class _MemoryGameDialogState extends State<MemoryGameDialog> {
   bool _isShowingCards = true;
   String _selectedDifficulty = 'Hard';
   int _totalPairsToFind = 0;
+  bool _isPaused = false; // New state for pause
 
   // Timer variables
   final Stopwatch _stopwatch = Stopwatch();
@@ -48,31 +48,27 @@ class _MemoryGameDialogState extends State<MemoryGameDialog> {
   final GlobalKey _movesKey = GlobalKey();
   final GlobalKey _gridKey = GlobalKey();
   final GlobalKey _resetKey = GlobalKey();
+  final GlobalKey _exitKey = GlobalKey();
+  final GlobalKey _pauseKey = GlobalKey(); // New key for pause button
 
   @override
   void initState() {
     super.initState();
     _audioPlayer.setReleaseMode(ReleaseMode.loop);
     _startGame();
-    _checkIfFirstTime();
-  }
 
-  Future<void> _checkIfFirstTime() async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    bool isFirstTime = prefs.getBool('isFirstTime') ?? true;
-
-    if (isFirstTime) {
+    if (widget.showTutorialOnLoad) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         ShowCaseWidget.of(context).startShowCase([
           _difficultyKey,
           _timeKey,
           _movesKey,
+          _pauseKey, // Add pause key to showcase list
           _gridKey,
           _resetKey,
-          ...widget.showcaseKeys,
+          _exitKey,
         ]);
       });
-      await prefs.setBool('isFirstTime', false);
     }
   }
 
@@ -99,13 +95,36 @@ class _MemoryGameDialogState extends State<MemoryGameDialog> {
       if (_isSoundOn) {
         _playAudio();
       } else {
-        _stopAudio();
+        _audioPlayer.pause();
+      }
+    });
+  }
+
+  void _togglePause() {
+    setState(() {
+      _isPaused = !_isPaused;
+      if (_isPaused) {
+        _stopwatch.stop();
+        if (_isSoundOn) {
+          _audioPlayer.pause();
+        }
+      } else {
+        // When resuming, if two cards were flipped for a mismatch check, flip them back.
+        if (_flippedIndices.length == 2) {
+          _flipped[_flippedIndices[0]] = false;
+          _flipped[_flippedIndices[1]] = false;
+          _flippedIndices.clear();
+        }
+        _stopwatch.start();
+        if (_isSoundOn) {
+          _audioPlayer.resume();
+        }
       }
     });
   }
 
   void _startTimer() {
-    _timer?.cancel(); // Cancel any existing timer
+    _timer?.cancel();
     _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
       if (_stopwatch.isRunning) {
         setState(() {
@@ -121,19 +140,23 @@ class _MemoryGameDialogState extends State<MemoryGameDialog> {
   void _startGame() {
     _stopwatch.reset();
     _elapsedTime = '00:00';
+    _isPaused = false;
     _playAudio();
 
     int cardsToTake;
     switch (_selectedDifficulty) {
       case 'Easy':
-        cardsToTake = 2; // 2x2 grid
+      case 'Mudah':
+        cardsToTake = 2;
         break;
       case 'Medium':
-        cardsToTake = 3; // 3x2 grid
+      case 'Sederhana':
+        cardsToTake = 3;
         break;
       case 'Hard':
+      case 'Susah':
       default:
-        cardsToTake = 8; // 4x4 grid
+        cardsToTake = 8;
         break;
     }
     _totalPairsToFind = cardsToTake;
@@ -161,7 +184,11 @@ class _MemoryGameDialogState extends State<MemoryGameDialog> {
   }
 
   void _onCardTapped(int index) {
-    if (_isShowingCards || _flipped[index] || _flippedIndices.length == 2) return;
+    if (_isPaused ||
+        _isShowingCards ||
+        _flipped[index] ||
+        _flippedIndices.length == 2)
+      return;
 
     setState(() {
       _flipped[index] = true;
@@ -189,7 +216,7 @@ class _MemoryGameDialogState extends State<MemoryGameDialog> {
       }
     } else {
       Timer(const Duration(milliseconds: 1000), () {
-        if (mounted) {
+        if (mounted && !_isPaused) {
           setState(() {
             _flipped[index1] = false;
             _flipped[index2] = false;
@@ -218,7 +245,7 @@ class _MemoryGameDialogState extends State<MemoryGameDialog> {
         time: _elapsedTime,
         onReplay: () {
           Navigator.of(context).pop();
-           Navigator.of(context).pushReplacement(
+          Navigator.of(context).pushReplacement(
             MaterialPageRoute(
               builder: (context) => const MemoryGameThemeScreen(),
             ),
@@ -230,16 +257,20 @@ class _MemoryGameDialogState extends State<MemoryGameDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final appTexts = AppTexts.of(context);
+
     return ShowCaseWidget(
-      builder: (context) {
+      builder: Builder(builder: (context) {
         return ScreenUtilInit(
           designSize: const Size(360, 690),
           minTextAdapt: true,
           splitScreenMode: true,
           builder: (context, child) {
             return Dialog(
-              insetPadding: EdgeInsets.symmetric(horizontal: 16.0.w, vertical: 12.0.h),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20.r)),
+              insetPadding:
+                  EdgeInsets.symmetric(horizontal: 16.0.w, vertical: 12.0.h),
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(20.r)),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(20.r),
                 child: Container(
@@ -248,11 +279,11 @@ class _MemoryGameDialogState extends State<MemoryGameDialog> {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        _buildHeader(context),
+                        _buildHeader(context, appTexts),
                         SizedBox(height: 15.h),
-                        _buildGameGrid(),
+                        _buildGameGrid(appTexts),
                         SizedBox(height: 15.h),
-                        _buildBottomControls(),
+                        _buildBottomControls(appTexts),
                         SizedBox(height: 15.h),
                       ],
                     ),
@@ -262,11 +293,11 @@ class _MemoryGameDialogState extends State<MemoryGameDialog> {
             );
           },
         );
-      },
+      }),
     );
   }
 
-  Widget _buildHeader(BuildContext context) {
+  Widget _buildHeader(BuildContext context, AppTexts appTexts) {
     return Container(
       color: const Color.fromARGB(255, 121, 26, 139),
       padding: EdgeInsets.fromLTRB(15.w, 15.h, 15.w, 20.h),
@@ -276,37 +307,50 @@ class _MemoryGameDialogState extends State<MemoryGameDialog> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              IconButton(
-                icon: Icon(Icons.close, color: Colors.white, size: 30.sp),
-                onPressed: () {
-                  _stopAudio();
-                  Navigator.of(context).pop();
-                },
+              Showcase(
+                key: _exitKey,
+                description: appTexts.gameExitDescription,
+                child: IconButton(
+                  icon: Icon(Icons.close, color: Colors.white, size: 30.sp),
+                  onPressed: () {
+                    _stopAudio();
+                    Navigator.of(context).pop();
+                  },
+                ),
               ),
-              // TutorialButton(
-              //   context: context,
-              //   showcaseKeys: [
-              //     _difficultyKey,
-              //     _timeKey,
-              //     _movesKey,
-              //     _gridKey,
-              //     _resetKey,
-              //     ...widget.showcaseKeys,
-              //   ],
-              // ),
-              IconButton(
-                icon: Icon(_isSoundOn ? Icons.volume_up : Icons.volume_off, color: Colors.white, size: 30.sp),
-                onPressed: _toggleSound,
+              Row(
+                children: [
+                  Showcase(
+                    key: _pauseKey,
+                    description: appTexts.gamePauseDescription,
+                    child: IconButton(
+                      icon: Icon(_isPaused ? Icons.play_arrow : Icons.pause,
+                          color: Colors.white, size: 30.sp),
+                      onPressed: _togglePause,
+                    ),
+                  ),
+                  IconButton(
+                    icon: Icon(
+                        _isSoundOn ? Icons.volume_up : Icons.volume_off,
+                        color: Colors.white,
+                        size: 30.sp),
+                    onPressed: _toggleSound,
+                  ),
+                ],
               ),
             ],
           ),
           SizedBox(height: 10.h),
           Showcase(
             key: _difficultyKey,
-            description: 'Select the difficulty level of the game here.',
+            description: appTexts.gameDifficultyDescription,
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
-              children: ['Easy', 'Medium', 'Hard'].map((difficulty) {
+              children: [
+                appTexts.easy,
+                appTexts.medium,
+                appTexts.hard
+              ].map((difficulty) {
                 return Expanded(
                   child: Padding(
                     padding: EdgeInsets.symmetric(horizontal: 4.0.w),
@@ -320,16 +364,22 @@ class _MemoryGameDialogState extends State<MemoryGameDialog> {
                         }
                       },
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: _selectedDifficulty == difficulty ? Colors.white : const Color.fromARGB(255, 121, 26, 139),
-                        foregroundColor: _selectedDifficulty == difficulty ? const Color.fromARGB(255, 121, 26, 139) : Colors.white,
+                        backgroundColor: _selectedDifficulty == difficulty
+                            ? Colors.white
+                            : const Color.fromARGB(255, 121, 26, 139),
+                        foregroundColor: _selectedDifficulty == difficulty
+                            ? const Color.fromARGB(255, 121, 26, 139)
+                            : Colors.white,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(20.r),
-                          side: BorderSide(color: Colors.white, width: 1.5.w),
+                          side:
+                              BorderSide(color: Colors.white, width: 1.5.w),
                         ),
                         padding: EdgeInsets.symmetric(vertical: 10.h),
                       ),
                       child: FittedBox(
-                        child: Text(difficulty, style: TextStyle(fontSize: 16.sp)),
+                        child: Text(difficulty,
+                            style: TextStyle(fontSize: 16.sp)),
                       ),
                     ),
                   ),
@@ -343,13 +393,13 @@ class _MemoryGameDialogState extends State<MemoryGameDialog> {
             children: [
               Showcase(
                 key: _timeKey,
-                description: 'This shows the time elapsed since the game started.',
-                child: _buildInfoChip('Time', _elapsedTime),
+                description: appTexts.gameTimeDescription,
+                child: _buildInfoChip(appTexts.time, _elapsedTime),
               ),
               Showcase(
                 key: _movesKey,
-                description: 'This shows the number of moves you have made.',
-                child: _buildInfoChip('Moves', '$_moves'),
+                description: appTexts.gameMovesDescription,
+                child: _buildInfoChip(appTexts.moves, '$_moves'),
               ),
             ],
           ),
@@ -361,25 +411,48 @@ class _MemoryGameDialogState extends State<MemoryGameDialog> {
   Widget _buildInfoChip(String label, String value) {
     return Column(
       children: [
-        Text(label, style: TextStyle(color: Colors.white, fontSize: 16.sp)),
+        Text(label,
+            style: TextStyle(color: Colors.white, fontSize: 16.sp)),
         SizedBox(height: 4.h),
-        Text(value, style: TextStyle(color: Colors.white, fontSize: 22.sp, fontWeight: FontWeight.bold)),
+        Text(value,
+            style: TextStyle(
+                color: Colors.white,
+                fontSize: 22.sp,
+                fontWeight: FontWeight.bold)),
       ],
     );
   }
 
-  Widget _buildGameGrid() {
+  Widget _buildGameGrid(AppTexts appTexts) {
     return Showcase(
       key: _gridKey,
-      description: 'Tap on the cards to flip them and find matching pairs.',
+      description: appTexts.gameGridDescription,
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 20.0.w),
         child: LayoutBuilder(
           builder: (context, constraints) {
-            return SizedBox(
-              width: constraints.maxWidth,
-              height: constraints.maxWidth,
-              child: _buildDynamicGrid(),
+            return Stack(
+              alignment: Alignment.center,
+              children: [
+                SizedBox(
+                  width: constraints.maxWidth,
+                  height: constraints.maxWidth,
+                  child: _buildDynamicGrid(),
+                ),
+                if (_isPaused)
+                  Container(
+                    width: constraints.maxWidth,
+                    height: constraints.maxWidth,
+                    decoration: BoxDecoration(
+                      color: Colors.black.withOpacity(0.5),
+                    ),
+                    child: Icon(
+                      Icons.pause_circle_filled,
+                      color: Colors.white.withOpacity(0.8),
+                      size: constraints.maxWidth * 0.3,
+                    ),
+                  ),
+              ],
             );
           },
         ),
@@ -391,12 +464,15 @@ class _MemoryGameDialogState extends State<MemoryGameDialog> {
     int crossAxisCount;
     switch (_selectedDifficulty) {
       case 'Easy':
+      case 'Mudah':
         crossAxisCount = 2;
         break;
       case 'Medium':
+      case 'Sederhana':
         crossAxisCount = 3;
         break;
       case 'Hard':
+      case 'Susah':
       default:
         crossAxisCount = 4;
         break;
@@ -438,7 +514,9 @@ class _MemoryGameDialogState extends State<MemoryGameDialog> {
               offset: const Offset(0, 4),
             ),
           ],
-          border: _flipped[index] ? Border.all(color: Colors.grey.shade300, width: 2.w) : null,
+          border: _flipped[index]
+              ? Border.all(color: Colors.grey.shade300, width: 2.w)
+              : null,
         ),
         child: LayoutBuilder(
           builder: (context, constraints) {
@@ -458,7 +536,7 @@ class _MemoryGameDialogState extends State<MemoryGameDialog> {
     );
   }
 
-  Widget _buildBottomControls() {
+  Widget _buildBottomControls(AppTexts appTexts) {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 16.0.w),
       child: Row(
@@ -466,16 +544,17 @@ class _MemoryGameDialogState extends State<MemoryGameDialog> {
           Expanded(
             child: Showcase(
               key: _resetKey,
-              description: 'Tap here to reset the game at any time.',
+              description: appTexts.gameResetDescription,
               child: ElevatedButton.icon(
                 onPressed: _resetGame,
                 icon: const Icon(Icons.refresh),
-                label: const Text('Reset'),
+                label: Text(appTexts.reset),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.blue[800],
                   foregroundColor: Colors.white,
                   padding: EdgeInsets.symmetric(vertical: 12.h),
-                  textStyle: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold),
+                  textStyle:
+                      TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(20.r),
                     side: BorderSide(color: Colors.white, width: 2.w),
@@ -492,12 +571,13 @@ class _MemoryGameDialogState extends State<MemoryGameDialog> {
                 Navigator.of(context).pop();
               },
               icon: const Icon(Icons.exit_to_app),
-              label: const Text('Exit'),
+              label: Text(appTexts.exit),
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.red[800],
                 foregroundColor: Colors.white,
                 padding: EdgeInsets.symmetric(vertical: 12.h),
-                textStyle: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold),
+                textStyle:
+                    TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(20.r),
                   side: BorderSide(color: Colors.white, width: 2.w),

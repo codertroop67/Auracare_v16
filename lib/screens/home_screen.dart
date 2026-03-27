@@ -157,7 +157,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               },
                               {
                                 'image': 'assets/images/SOS.png',
-                                'label': 'Emergency',
+                                'label': appTexts.emergency,
                                 'route': '/sos',
                                 'color': Colors.purple.shade100,
                               },

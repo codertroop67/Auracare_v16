@@ -16,6 +16,17 @@ class AppTexts {
 
   static const Map<String, Map<String, String>> _localizedValues = {
     'en': {
+      'fallAlertSent': 'Fall alert sent!',
+      'failedToSendFallAlert': 'Failed to send fall alert',
+      'emergency': 'Emergency',
+      'fallDetection': 'Fall Detection',
+      'detectionON': 'Detection ON',
+      'detectionOFF': 'Detection OFF',
+      'totalAccel': 'Total Accel',
+      'viewFallHistory': 'View Fall History',
+      'fallDetected': 'FALL DETECTED',
+      'secondsUntilAlert': 'seconds until alert',
+      'imOkay': 'I\'M OKAY',
       'level': 'Level',
       'score': 'Score',
       'next': 'Next',
@@ -154,8 +165,101 @@ class AppTexts {
       'chooseTheme': 'Choose a Theme',
       'nameTheMedicationType': 'Name the Medication Type',
       'quantity': 'Quantity',
+      'fallHistory': 'Fall History',
+      'noEventsYet': 'No Events Yet',
+      'fallDetectionEventsWillAppearHere':
+          'Fall detection events will appear here.',
+      'back': 'Back',
+      'clearHistory': 'Clear History',
+      'dismissed': 'Dismissed',
+      'whatsNew': 'What\'s New',
+      'version': 'Version 1.0.0',
+      'initialRelease':
+          'Initial release with exciting new features to help you on your journey.',
+      'aboutAuraCare': 'About AuraCare',
+      'ourMission': 'Our Mission',
+      'ourMissionStatement':
+          'AuraCare is your personal companion for a healthier and happier life. We provide tools and resources to support your well-being, from medication reminders to mental wellness exercises.',
+      'privacyPolicy': 'Privacy Policy',
+      'privacyPolicyStatement':
+          'Your privacy is our priority. All data you enter is stored locally on your device and is never collected or shared by us. Your information remains entirely under your control.',
+      'termsOfService': 'Terms of Service',
+      'termsOfServiceStatement': 'By using AuraCare, you agree to these terms.',
+      'noUserAccounts': '1. No User Accounts',
+      'noUserAccountsStatement':
+          'This app works without a user account. All data is stored on your device.',
+      'medicalDisclaimer': '2. Medical Disclaimer',
+      'medicalDisclaimerStatement':
+          'This app is for informational purposes only and is not a substitute for professional medical advice. Always consult a healthcare provider for medical concerns.',
+      'limitationOfLiability': '3. Limitation of Liability',
+      'limitationOfLiabilityStatement':
+          'You are responsible for your use of this app. We are not liable for any issues that may arise from its use.',
+      'emergencyCountdown': 'Emergency Countdown',
+      'emergencyContacts': 'Emergency Contacts',
+      'countdown': 'Countdown',
+      'seconds': 'seconds',
+      'addNewContact': 'Add New Contact',
+      'add': 'Add',
+      'addContact': 'Add Contact',
+      'name': 'Name',
+      'enterName': 'Enter name',
+      'phoneNumber': 'Phone Number',
+      'save': 'Save',
+      'gameTutorialTitle': 'Memory Game Tutorial',
+      'gameTutorialWelcome': 'Welcome to the Memory Game!',
+      'gameTutorialGoal': 'The goal is to match all the pairs of cards.',
+      'gameTutorialStep1': '1. Tap a card to flip it over.',
+      'gameTutorialStep2': '2. Tap a second card to see if it matches.',
+      'gameTutorialStep3': '3. If they match, they stay face up.',
+      'gameTutorialStep4': '4. If they don\'t match, they flip back over.',
+      'gameTutorialTip':
+          'Try to remember where the cards are to match them all!',
+      'gotIt': 'Got It!',
+      'reminders': 'Reminders',
+      'medication': 'Medication',
+      'doctorAppointment': 'Doctor Appointment',
+      'toComeAgain': 'Follow-up',
+      'noRemindersForDate': 'No reminders for this date.',
+      'description': 'Description',
+      'frequency': 'Frequency',
+      'close': 'Close',
+      'food': 'Food',
+      'sports': 'Sports',
+      'weather': 'Weather',
+      'start': 'START',
+      'showTutorial': 'Show Tutorial',
+      'selectThemeDescription':
+          'Select a theme for the memory game from this grid.',
+      'startGameDescription':
+          'Once you have selected a theme, tap here to start the game.',
+      'easy': 'Easy',
+      'medium': 'Medium',
+      'hard': 'Hard',
+      'exit': 'Exit',
+      'reset': 'Reset',
+      'gameExitDescription': 'Tap here to exit the game.',
+      'gamePauseDescription': 'Tap here to pause or resume the game.',
+      'gameDifficultyDescription':
+          'Select the difficulty level of the game here.',
+      'gameTimeDescription':
+          'This shows the time elapsed since the game started.',
+      'gameMovesDescription': 'This shows the number of moves you have made.',
+      'gameGridDescription':
+          'Tap on the cards to flip them and find matching pairs.',
+      'gameResetDescription': 'Tap here to reset the game at any time.',
     },
     'ms': {
+      'fallAlertSent': 'Amaran jatuh dihantar!',
+      'failedToSendFallAlert': 'Gagal menghantar amaran jatuh',
+      'emergency': 'Kecemasan',
+      'fallDetection': 'Pengesanan Jatuh',
+      'detectionON': 'Aktif',
+      'detectionOFF': 'Tidak Aktif',
+      'totalAccel': 'Jumlah Pecutan',
+      'viewFallHistory': 'Lihat Sejarah Jatuh',
+      'fallDetected': 'JATUH DIKESAN',
+      'secondsUntilAlert': 'saat sehingga amaran',
+      'imOkay': 'SAYA OKAY',
       'level': 'Tahap',
       'score': 'Skor',
       'next': 'Seterusnya',
@@ -297,9 +401,117 @@ class AppTexts {
       'chooseTheme': 'Pilih Tema',
       'nameTheMedicationType': 'Namakan Jenis Ubat',
       'quantity': 'Kuantiti',
+      'fallHistory': 'Sejarah Jatuh',
+      'noEventsYet': 'Tiada Acara Lagi',
+      'fallDetectionEventsWillAppearHere':
+          'Acara pengesanan jatuh akan muncul di sini.',
+      'back': 'Kembali',
+      'clearHistory': 'Padam Sejarah',
+      'dismissed': 'Dipecat',
+      'whatsNew': 'Versi Terbaharu',
+      'version': 'Versi 1.0.0',
+      'initialRelease':
+          'Keluaran awal dengan ciri-ciri baharu yang menarik untuk membantu anda dalam perjalanan anda.',
+      'aboutAuraCare': 'Tentang AuraCare',
+      'ourMission': 'Misi Kami',
+      'ourMissionStatement':
+          'AuraCare ialah teman peribadi anda untuk kehidupan yang lebih sihat dan bahagia. Kami menyediakan alatan dan sumber untuk menyokong kesejahteraan anda, daripada peringatan ubat hingga latihan kesihatan mental.',
+      'privacyPolicy': 'Dasar Privasi',
+      'privacyPolicyStatement':
+          'Privasi anda adalah keutamaan kami. Semua data yang anda masukkan disimpan secara setempat pada peranti anda dan tidak pernah dikumpul atau dikongsi oleh kami. Maklumat anda kekal sepenuhnya di bawah kawalan anda.',
+      'termsOfService': 'Syarat Perkhidmatan',
+      'termsOfServiceStatement':
+          'Dengan menggunakan AuraCare, anda bersetuju dengan syarat ini.',
+      'noUserAccounts': '1. Tiada Akaun Pengguna',
+      'noUserAccountsStatement':
+          'Aplikasi ini berfungsi tanpa akaun pengguna. Semua data disimpan pada peranti anda.',
+      'medicalDisclaimer': '2. Penafian Perubatan',
+      'medicalDisclaimerStatement':
+          'Aplikasi ini adalah untuk tujuan maklumat sahaja dan bukan pengganti nasihat perubatan profesional. Sentiasa berunding dengan penyedia penjagaan kesihatan untuk kebimbangan perubatan.',
+      'limitationOfLiability': '3. Had Liabiliti',
+      'limitationOfLiabilityStatement':
+          'Anda bertanggungjawab atas penggunaan aplikasi ini oleh anda. Kami tidak bertanggungjawab terhadap sebarang isu yang mungkin timbul daripada penggunaannya.',
+      'emergencyCountdown': 'Kira Detik Kecemasan',
+      'emergencyContacts': 'Kenalan Kecemasan',
+      'countdown': 'Kira Detik',
+      'seconds': 'saat',
+      'addNewContact': 'Tambah Kenalan Baharu',
+      'add': 'Tambah',
+      'addContact': 'Tambah Kenalan',
+      'name': 'Nama',
+      'enterName': 'Masukkan nama',
+      'phoneNumber': 'Nombor Telefon',
+      'save': 'Simpan',
+      'gameTutorialTitle': 'Tutorial Permainan Memori',
+      'gameTutorialWelcome': 'Selamat datang ke Permainan Memori!',
+      'gameTutorialGoal':
+          'Matlamatnya adalah untuk memadankan semua pasangan kad.',
+      'gameTutorialStep1': '1. Ketik kad untuk menterbalikkannya.',
+      'gameTutorialStep2':
+          '2. Ketik kad kedua untuk melihat sama ada ia sepadan.',
+      'gameTutorialStep3':
+          '3. Jika ia sepadan, ia akan kekal menghadap ke atas.',
+      'gameTutorialStep4': '4. Jika tidak sepadan, ia akan terbalik semula.',
+      'gameTutorialTip':
+          'Cuba ingat di mana kad berada untuk memadankan kesemuanya!',
+      'gotIt': 'Faham!',
+      'reminders': 'Peringatan',
+      'medication': 'Ubat',
+      'doctorAppointment': 'Temu Janji Doktor',
+      'toComeAgain': 'Lawatan Susulan',
+      'noRemindersForDate': 'Tiada peringatan untuk tarikh ini.',
+      'description': 'Penerangan',
+      'frequency': 'Kekerapan',
+      'close': 'Tutup',
+      'food': 'Makanan',
+      'sports': 'Sukan',
+      'weather': 'Cuaca',
+      'start': 'MULA',
+      'showTutorial': 'Tunjuk Tutorial',
+      'selectThemeDescription':
+          'Pilih tema untuk permainan memori dari grid ini.',
+      'startGameDescription':
+          'Sebaik sahaja anda telah memilih tema, klik di sini untuk memulakan permainan.',
+      'easy': 'Mudah',
+      'medium': 'Sederhana',
+      'hard': 'Susah',
+      'exit': 'Tamat',
+      'reset': 'Semula',
+      'gameExitDescription': 'Klik di sini untuk keluar dari permainan.',
+      'gamePauseDescription':
+          'Klik di sini untuk jeda atau sambung semula permainan.',
+      'gameDifficultyDescription': 'Pilih tahap kesukaran permainan di sini.',
+      'gameTimeDescription':
+          'Ini menunjukkan masa yang telah berlalu sejak permainan dimulakan.',
+      'gameMovesDescription':
+          'Ini menunjukkan bilangan pergerakan yang telah anda buat.',
+      'gameGridDescription':
+          'Klik pada kad untuk membalikkannya dan cari pasangan yang sepadan.',
+      'gameResetDescription':
+          'Klik di sini untuk menetapkan semula permainan pada bila-bila masa.',
     },
   };
 
+  String get fallAlertSent =>
+      _localizedValues[locale.languageCode]!['fallAlertSent']!;
+  String get failedToSendFallAlert =>
+      _localizedValues[locale.languageCode]!['failedToSendFallAlert']!;
+  String get emergency => _localizedValues[locale.languageCode]!['emergency']!;
+  String get fallDetection =>
+      _localizedValues[locale.languageCode]!['fallDetection']!;
+  String get detectionON =>
+      _localizedValues[locale.languageCode]!['detectionON']!;
+  String get detectionOFF =>
+      _localizedValues[locale.languageCode]!['detectionOFF']!;
+  String get totalAccel =>
+      _localizedValues[locale.languageCode]!['totalAccel']!;
+  String get viewFallHistory =>
+      _localizedValues[locale.languageCode]!['viewFallHistory']!;
+  String get fallDetected =>
+      _localizedValues[locale.languageCode]!['fallDetected']!;
+  String get secondsUntilAlert =>
+      _localizedValues[locale.languageCode]!['secondsUntilAlert']!;
+  String get imOkay => _localizedValues[locale.languageCode]!['imOkay']!;
   String get level => _localizedValues[locale.languageCode]!['level']!;
   String get score => _localizedValues[locale.languageCode]!['score']!;
   String get next => _localizedValues[locale.languageCode]!['next']!;
@@ -409,32 +621,41 @@ class AppTexts {
       _localizedValues[locale.languageCode]!['frequentlyAskedQuestions']!;
   String get whoIsConsideredAnElderlyPerson =>
       _localizedValues[locale.languageCode]!['whoIsConsideredAnElderlyPerson']!;
-  String get whoIsConsideredAnElderlyPersonAnswer => _localizedValues[
-      locale.languageCode]!['whoIsConsideredAnElderlyPersonAnswer']!;
-  String get whatAreCommonChallengesFacedByElderlyPeople => _localizedValues[
-      locale.languageCode]!['whatAreCommonChallengesFacedByElderlyPeople']!;
+  String get whoIsConsideredAnElderlyPersonAnswer =>
+      _localizedValues[locale
+          .languageCode]!['whoIsConsideredAnElderlyPersonAnswer']!;
+  String get whatAreCommonChallengesFacedByElderlyPeople =>
+      _localizedValues[locale
+          .languageCode]!['whatAreCommonChallengesFacedByElderlyPeople']!;
   String get whatAreCommonChallengesFacedByElderlyPeopleAnswer =>
       _localizedValues[locale
           .languageCode]!['whatAreCommonChallengesFacedByElderlyPeopleAnswer']!;
-  String get whyIsCompanionshipImportantForElderlyPeople => _localizedValues[
-      locale.languageCode]!['whyIsCompanionshipImportantForElderlyPeople']!;
+  String get whyIsCompanionshipImportantForElderlyPeople =>
+      _localizedValues[locale
+          .languageCode]!['whyIsCompanionshipImportantForElderlyPeople']!;
   String get whyIsCompanionshipImportantForElderlyPeopleAnswer =>
       _localizedValues[locale
           .languageCode]!['whyIsCompanionshipImportantForElderlyPeopleAnswer']!;
-  String get doElderlyPeopleNeedConstantHelp => _localizedValues[
-      locale.languageCode]!['doElderlyPeopleNeedConstantHelp']!;
-  String get doElderlyPeopleNeedConstantHelpAnswer => _localizedValues[
-      locale.languageCode]!['doElderlyPeopleNeedConstantHelpAnswer']!;
-  String get howCanElderlyPeopleStayMentallyActive => _localizedValues[
-      locale.languageCode]!['howCanElderlyPeopleStayMentallyActive']!;
-  String get howCanElderlyPeopleStayMentallyActiveAnswer => _localizedValues[
-      locale.languageCode]!['howCanElderlyPeopleStayMentallyActiveAnswer']!;
+  String get doElderlyPeopleNeedConstantHelp =>
+      _localizedValues[locale
+          .languageCode]!['doElderlyPeopleNeedConstantHelp']!;
+  String get doElderlyPeopleNeedConstantHelpAnswer =>
+      _localizedValues[locale
+          .languageCode]!['doElderlyPeopleNeedConstantHelpAnswer']!;
+  String get howCanElderlyPeopleStayMentallyActive =>
+      _localizedValues[locale
+          .languageCode]!['howCanElderlyPeopleStayMentallyActive']!;
+  String get howCanElderlyPeopleStayMentallyActiveAnswer =>
+      _localizedValues[locale
+          .languageCode]!['howCanElderlyPeopleStayMentallyActiveAnswer']!;
   String get isForgetfulnessNormalInOldAge =>
       _localizedValues[locale.languageCode]!['isForgetfulnessNormalInOldAge']!;
-  String get isForgetfulnessNormalInOldAgeAnswer => _localizedValues[
-      locale.languageCode]!['isForgetfulnessNormalInOldAgeAnswer']!;
-  String get howCanElderlyPeopleStayEmotionallyHealthy => _localizedValues[
-      locale.languageCode]!['howCanElderlyPeopleStayEmotionallyHealthy']!;
+  String get isForgetfulnessNormalInOldAgeAnswer =>
+      _localizedValues[locale
+          .languageCode]!['isForgetfulnessNormalInOldAgeAnswer']!;
+  String get howCanElderlyPeopleStayEmotionallyHealthy =>
+      _localizedValues[locale
+          .languageCode]!['howCanElderlyPeopleStayEmotionallyHealthy']!;
   String get howCanElderlyPeopleStayEmotionallyHealthyAnswer =>
       _localizedValues[locale
           .languageCode]!['howCanElderlyPeopleStayEmotionallyHealthyAnswer']!;
@@ -446,12 +667,15 @@ class AppTexts {
           .languageCode]!['whyIsPatienceImportantWhenInteractingWithElderlyPeopleAnswer']!;
   String get canElderlyPeopleLearnNewThings =>
       _localizedValues[locale.languageCode]!['canElderlyPeopleLearnNewThings']!;
-  String get canElderlyPeopleLearnNewThingsAnswer => _localizedValues[
-      locale.languageCode]!['canElderlyPeopleLearnNewThingsAnswer']!;
-  String get howCanTechnologySupportElderlyPeople => _localizedValues[
-      locale.languageCode]!['howCanTechnologySupportElderlyPeople']!;
-  String get howCanTechnologySupportElderlyPeopleAnswer => _localizedValues[
-      locale.languageCode]!['howCanTechnologySupportElderlyPeopleAnswer']!;
+  String get canElderlyPeopleLearnNewThingsAnswer =>
+      _localizedValues[locale
+          .languageCode]!['canElderlyPeopleLearnNewThingsAnswer']!;
+  String get howCanTechnologySupportElderlyPeople =>
+      _localizedValues[locale
+          .languageCode]!['howCanTechnologySupportElderlyPeople']!;
+  String get howCanTechnologySupportElderlyPeopleAnswer =>
+      _localizedValues[locale
+          .languageCode]!['howCanTechnologySupportElderlyPeopleAnswer']!;
 
   String get fruits => _localizedValues[locale.languageCode]!['fruits']!;
   String get animals => _localizedValues[locale.languageCode]!['animals']!;
@@ -480,6 +704,128 @@ class AppTexts {
   String get nameTheMedicationType =>
       _localizedValues[locale.languageCode]!['nameTheMedicationType']!;
   String get quantity => _localizedValues[locale.languageCode]!['quantity']!;
+
+  String get fallHistory =>
+      _localizedValues[locale.languageCode]!['fallHistory']!;
+  String get noEventsYet =>
+      _localizedValues[locale.languageCode]!['noEventsYet']!;
+  String get fallDetectionEventsWillAppearHere =>
+      _localizedValues[locale
+          .languageCode]!['fallDetectionEventsWillAppearHere']!;
+  String get back => _localizedValues[locale.languageCode]!['back']!;
+  String get clearHistory =>
+      _localizedValues[locale.languageCode]!['clearHistory']!;
+  String get dismissed => _localizedValues[locale.languageCode]!['dismissed']!;
+
+  String get whatsNew => _localizedValues[locale.languageCode]!['whatsNew']!;
+  String get version => _localizedValues[locale.languageCode]!['version']!;
+  String get initialRelease =>
+      _localizedValues[locale.languageCode]!['initialRelease']!;
+  String get aboutAuraCare =>
+      _localizedValues[locale.languageCode]!['aboutAuraCare']!;
+  String get ourMission =>
+      _localizedValues[locale.languageCode]!['ourMission']!;
+  String get ourMissionStatement =>
+      _localizedValues[locale.languageCode]!['ourMissionStatement']!;
+  String get privacyPolicy =>
+      _localizedValues[locale.languageCode]!['privacyPolicy']!;
+  String get privacyPolicyStatement =>
+      _localizedValues[locale.languageCode]!['privacyPolicyStatement']!;
+  String get termsOfService =>
+      _localizedValues[locale.languageCode]!['termsOfService']!;
+  String get termsOfServiceStatement =>
+      _localizedValues[locale.languageCode]!['termsOfServiceStatement']!;
+  String get noUserAccounts =>
+      _localizedValues[locale.languageCode]!['noUserAccounts']!;
+  String get noUserAccountsStatement =>
+      _localizedValues[locale.languageCode]!['noUserAccountsStatement']!;
+  String get medicalDisclaimer =>
+      _localizedValues[locale.languageCode]!['medicalDisclaimer']!;
+  String get medicalDisclaimerStatement =>
+      _localizedValues[locale.languageCode]!['medicalDisclaimerStatement']!;
+  String get limitationOfLiability =>
+      _localizedValues[locale.languageCode]!['limitationOfLiability']!;
+  String get limitationOfLiabilityStatement =>
+      _localizedValues[locale.languageCode]!['limitationOfLiabilityStatement']!;
+
+  String get emergencyCountdown =>
+      _localizedValues[locale.languageCode]!['emergencyCountdown']!;
+  String get emergencyContacts =>
+      _localizedValues[locale.languageCode]!['emergencyContacts']!;
+  String get countdown => _localizedValues[locale.languageCode]!['countdown']!;
+  String get seconds => _localizedValues[locale.languageCode]!['seconds']!;
+  String get addNewContact =>
+      _localizedValues[locale.languageCode]!['addNewContact']!;
+  String get add => _localizedValues[locale.languageCode]!['add']!;
+  String get addContact =>
+      _localizedValues[locale.languageCode]!['addContact']!;
+  String get name => _localizedValues[locale.languageCode]!['name']!;
+  String get enterName => _localizedValues[locale.languageCode]!['enterName']!;
+  String get phoneNumber =>
+      _localizedValues[locale.languageCode]!['phoneNumber']!;
+  String get save => _localizedValues[locale.languageCode]!['save']!;
+
+  String get gameTutorialTitle =>
+      _localizedValues[locale.languageCode]!['gameTutorialTitle']!;
+  String get gameTutorialWelcome =>
+      _localizedValues[locale.languageCode]!['gameTutorialWelcome']!;
+  String get gameTutorialGoal =>
+      _localizedValues[locale.languageCode]!['gameTutorialGoal']!;
+  String get gameTutorialStep1 =>
+      _localizedValues[locale.languageCode]!['gameTutorialStep1']!;
+  String get gameTutorialStep2 =>
+      _localizedValues[locale.languageCode]!['gameTutorialStep2']!;
+  String get gameTutorialStep3 =>
+      _localizedValues[locale.languageCode]!['gameTutorialStep3']!;
+  String get gameTutorialStep4 =>
+      _localizedValues[locale.languageCode]!['gameTutorialStep4']!;
+  String get gameTutorialTip =>
+      _localizedValues[locale.languageCode]!['gameTutorialTip']!;
+  String get gotIt => _localizedValues[locale.languageCode]!['gotIt']!;
+  String get reminders => _localizedValues[locale.languageCode]!['reminders']!;
+  String get medication =>
+      _localizedValues[locale.languageCode]!['medication']!;
+  String get doctorAppointment =>
+      _localizedValues[locale.languageCode]!['doctorAppointment']!;
+  String get toComeAgain =>
+      _localizedValues[locale.languageCode]!['toComeAgain']!;
+  String get noRemindersForDate =>
+      _localizedValues[locale.languageCode]!['noRemindersForDate']!;
+  String get description =>
+      _localizedValues[locale.languageCode]!['description']!;
+  String get frequency => _localizedValues[locale.languageCode]!['frequency']!;
+  String get close => _localizedValues[locale.languageCode]!['close']!;
+  String get food => _localizedValues[locale.languageCode]!['food']!;
+  String get sports => _localizedValues[locale.languageCode]!['sports']!;
+  String get weather => _localizedValues[locale.languageCode]!['weather']!;
+  String get start => _localizedValues[locale.languageCode]!['start']!;
+  String get showTutorial =>
+      _localizedValues[locale.languageCode]!['showTutorial']!;
+  String get selectThemeDescription =>
+      _localizedValues[locale.languageCode]!['selectThemeDescription']!;
+  String get startGameDescription =>
+      _localizedValues[locale.languageCode]!['startGameDescription']!;
+
+  String get easy => _localizedValues[locale.languageCode]!['easy']!;
+  String get medium => _localizedValues[locale.languageCode]!['medium']!;
+  String get hard => _localizedValues[locale.languageCode]!['hard']!;
+  String get exit => _localizedValues[locale.languageCode]!['exit']!;
+  String get reset => _localizedValues[locale.languageCode]!['reset']!;
+
+  String get gameExitDescription =>
+      _localizedValues[locale.languageCode]!['gameExitDescription']!;
+  String get gamePauseDescription =>
+      _localizedValues[locale.languageCode]!['gamePauseDescription']!;
+  String get gameDifficultyDescription =>
+      _localizedValues[locale.languageCode]!['gameDifficultyDescription']!;
+  String get gameTimeDescription =>
+      _localizedValues[locale.languageCode]!['gameTimeDescription']!;
+  String get gameMovesDescription =>
+      _localizedValues[locale.languageCode]!['gameMovesDescription']!;
+  String get gameGridDescription =>
+      _localizedValues[locale.languageCode]!['gameGridDescription']!;
+  String get gameResetDescription =>
+      _localizedValues[locale.languageCode]!['gameResetDescription']!;
 }
 
 class _AppTextsDelegate extends LocalizationsDelegate<AppTexts> {

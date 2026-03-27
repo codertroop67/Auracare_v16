@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:myapp/text.dart';
 
 class LevelCompleteDialog extends StatelessWidget {
@@ -18,39 +19,28 @@ class LevelCompleteDialog extends StatelessWidget {
     final appTexts = AppTexts.of(context);
 
     return Dialog(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(20.0),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20.r)),
       elevation: 0,
       backgroundColor: Colors.transparent,
-      child: contentBox(context, appTexts),
+      child: _buildDialogContent(context, appTexts),
     );
   }
 
-  Widget contentBox(BuildContext context, AppTexts appTexts) {
+  Widget _buildDialogContent(BuildContext context, AppTexts appTexts) {
     return Stack(
+      alignment: Alignment.topCenter,
       children: <Widget>[
         Container(
-          padding: const EdgeInsets.only(
-            left: 20,
-            top: 65,
-            right: 20,
-            bottom: 20,
-          ),
-          margin: const EdgeInsets.only(top: 45),
+          margin: EdgeInsets.only(top: 50.h), // Space for the trophy icon
+          padding: EdgeInsets.fromLTRB(20.w, 70.h, 20.w, 20.h), // Padding for content
           decoration: BoxDecoration(
-            shape: BoxShape.rectangle,
-            color: const Color(0xFFE6E6FA), // Light purple background
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(
-              color: const Color(0xFFC8A2C8), // Lilac border
-              width: 4,
-            ),
-            boxShadow: const [
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(20.r),
+            boxShadow: [
               BoxShadow(
-                color: Colors.black26,
-                blurRadius: 10.0,
-                offset: Offset(0.0, 10.0),
+                color: Colors.black.withAlpha(50),
+                blurRadius: 10.r,
+                offset: const Offset(0, 5),
               ),
             ],
           ),
@@ -58,102 +48,66 @@ class LevelCompleteDialog extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
               Text(
-                appTexts.youWin,
-                style: const TextStyle(
-                  fontSize: 22.0,
-                  fontWeight: FontWeight.w600,
-                  fontFamily: 'Poppins',
-                  color: Color(0xFF4B0082), // Indigo
+                appTexts.congratulations,
+                style: TextStyle(
+                  fontSize: 26.sp,
+                  fontWeight: FontWeight.bold,
+                  color: const Color.fromARGB(255, 74, 20, 140),
                 ),
               ),
-              const SizedBox(height: 15.0),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: List.generate(3, (index) {
-                  return const Icon(
-                    Icons.star,
-                    color: Color(0xFFFFD700), // Gold
-                    size: 40.0,
-                  );
-                }),
-              ),
-              const SizedBox(height: 20.0),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [
-                  Column(
-                    children: [
-                      Text(
-                        appTexts.moves,
-                        style: const TextStyle(
-                          fontSize: 18.0,
-                          fontFamily: 'Poppins',
-                          color: Color(0xFF4B0082), // Indigo
-                        ),
-                      ),
-                      Text(
-                        '$moves',
-                        style: const TextStyle(
-                          fontSize: 36.0,
-                          fontWeight: FontWeight.bold,
-                          fontFamily: 'Oswald',
-                          color: Color(0xFF4B0082), // Indigo
-                        ),
-                      ),
-                    ],
+              SizedBox(height: 15.h),
+              RichText(
+                textAlign: TextAlign.center,
+                text: TextSpan(
+                  style: TextStyle(
+                    fontSize: 18.sp,
+                    color: Colors.black87,
+                    height: 1.5,
                   ),
-                  Column(
-                    children: [
-                      Text(
-                        appTexts.time,
-                        style: const TextStyle(
-                          fontSize: 18.0,
-                          fontFamily: 'Poppins',
-                          color: Color(0xFF4B0082), // Indigo
-                        ),
-                      ),
-                      Text(
-                        time,
-                        style: const TextStyle(
-                          fontSize: 36.0,
-                          fontWeight: FontWeight.bold,
-                          fontFamily: 'Oswald',
-                          color: Color(0xFF4B0082), // Indigo
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
+                  children: [
+                    TextSpan(text: '${appTexts.youWonIn} '),
+                    TextSpan(
+                      text: '$moves',
+                      style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.deepPurple),
+                    ),
+                    TextSpan(text: ' ${appTexts.movesAnd} '),
+                    TextSpan(
+                      text: time,
+                      style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.deepPurple),
+                    ),
+                    const TextSpan(text: '.'),
+                  ],
+                ),
               ),
-              const SizedBox(height: 25.0),
-              FloatingActionButton(
+              SizedBox(height: 25.h),
+              ElevatedButton.icon(
                 onPressed: onReplay,
-                backgroundColor: const Color(0xFF9370DB), // MediumPurple
-                child: const Icon(Icons.refresh, color: Colors.white),
+                icon: const Icon(Icons.replay),
+                label: Text(appTexts.playAgain),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.deepPurple,
+                  foregroundColor: Colors.white,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(30.r),
+                  ),
+                  padding: EdgeInsets.symmetric(horizontal: 40.w, vertical: 15.h),
+                  textStyle: TextStyle(
+                    fontSize: 18.sp,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
               ),
             ],
           ),
         ),
-        Positioned(
-          left: 20,
-          right: 20,
-          child: Container(
-            padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
-            decoration: BoxDecoration(
-              color: const Color(0xFFFFD700), // Gold
-              borderRadius: BorderRadius.circular(25.0),
-              border: Border.all(color: Colors.white, width: 3),
-            ),
-            child: Text(
-              appTexts.levelComplete,
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                fontSize: 24.0,
-                fontWeight: FontWeight.bold,
-                fontFamily: 'Oswald',
-                color: Color(0xFF4B0082), // Indigo
-              ),
-            ),
+        // Trophy Icon
+        CircleAvatar(
+          radius: 50.r,
+          backgroundColor: Colors.white,
+          child: Icon(
+            Icons.emoji_events,
+            size: 60.sp,
+            color: Colors.amber,
           ),
         ),
       ],

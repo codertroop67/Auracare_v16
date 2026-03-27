@@ -1,10 +1,12 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:myapp/locale_provider.dart';
 import 'package:myapp/screens/home_screen.dart';
 import 'package:myapp/screens/settings_screen.dart';
 import 'package:myapp/text.dart';
 import 'package:myapp/widgets/bottom_nav_bar.dart';
+import 'package:provider/provider.dart';
 
 class FAQScreen extends StatefulWidget {
   const FAQScreen({super.key});
@@ -44,6 +46,10 @@ class _FAQScreenState extends State<FAQScreen> {
   @override
   Widget build(BuildContext context) {
     final appTexts = AppTexts.of(context);
+    final locale = Provider.of<LocaleProvider>(context).locale;
+    final infographicPath = locale.languageCode == 'en'
+        ? 'assets/images/infographic_eng.png'
+        : 'assets/images/infographic_malay.png';
 
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
@@ -74,7 +80,7 @@ class _FAQScreenState extends State<FAQScreen> {
         child: SingleChildScrollView(
           child: Padding(
             padding: EdgeInsets.all(16.0.w),
-            child: Image.asset('assets/images/infographic.png'),
+            child: Image.asset(infographicPath),
           ),
         ),
       ),

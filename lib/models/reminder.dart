@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-enum ReminderType { medication, appointment, health_monitoring }
+enum ReminderType { medication, appointment, toComeAgain }
 
 enum MedicationFrequency { once, twice, thrice }
 
@@ -22,6 +22,8 @@ class Reminder {
   final String? location;
   final List<String>? reminderAlerts;
   final HealthCheckType? healthCheckType;
+  final String? followUpPeriod; // e.g., "2"
+  final String? followUpDuration; // e.g., "weeks"
 
 
   Reminder({
@@ -40,5 +42,7 @@ class Reminder {
     this.location,
     this.reminderAlerts,
     this.healthCheckType,
+    this.followUpPeriod,
+    this.followUpDuration,
   });
 }

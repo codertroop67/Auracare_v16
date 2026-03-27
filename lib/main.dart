@@ -53,7 +53,7 @@ class _MyAppState extends State<MyApp> {
           designSize: const Size(360, 690),
           minTextAdapt: true,
           splitScreenMode: true,
-          builder: (context, child) {
+          builder: (BuildContext context, Widget? child) {
             return MaterialApp(
               locale: localeProvider.locale,
               supportedLocales: Language.allLocales,
@@ -72,7 +72,6 @@ class _MyAppState extends State<MyApp> {
                 }
                 return supportedLocales.first;
               },
-      
               navigatorKey: navigatorKey,
               title: 'AuraCare',
               themeMode: themeProvider.themeMode,
@@ -116,9 +115,9 @@ class _MyAppState extends State<MyApp> {
                   titleMedium: TextStyle(color: Colors.white),
                 ),
               ),
-              builder: (context, widget) {
+              builder: (BuildContext context, Widget? widget) {
                 return ShowCaseWidget(
-                  builder: (context) => widget!,
+                  builder: Builder(builder: (context) => widget!),
                 );
               },
               initialRoute: '/',

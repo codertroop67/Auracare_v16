@@ -16,7 +16,7 @@ class TutorialButton extends StatelessWidget {
     return IconButton(
       icon: const Icon(Icons.help_outline, color: Colors.white, size: 30),
       onPressed: () {
-        ShowCaseWidget.of(this.context).startShowCase(showcaseKeys);
+        ShowCaseWidget.of(context).startShowCase(showcaseKeys);
       },
     );
   }

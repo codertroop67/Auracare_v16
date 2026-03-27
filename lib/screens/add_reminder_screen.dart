@@ -27,7 +27,6 @@ class _AddReminderScreenState extends State<AddReminderScreen> {
   late ReminderType _selectedType;
   Medication? _selectedMedication;
   MedicationFrequency _selectedFrequency = MedicationFrequency.once;
-  bool _isRecurring = false;
   int _selectedIndex = -1;
   String? _doctorName;
   DateTime? _appointmentDate;
@@ -35,7 +34,8 @@ class _AddReminderScreenState extends State<AddReminderScreen> {
   String? _clinicOrHospitalName;
   String? _location;
   final List<Map<String, dynamic>> _reminderAlerts = [];
-  HealthCheckType? _healthCheckType;
+  String? _followUpPeriod;
+  String? _followUpDuration = 'days';
 
   @override
   void initState() {
@@ -171,9 +171,7 @@ class _AddReminderScreenState extends State<AddReminderScreen> {
             ? _selectedMedication!.name
             : _selectedType == ReminderType.appointment
                 ? _doctorName!
-                : _selectedType == ReminderType.health_monitoring
-                    ? _healthCheckType.toString().split('.').last.replaceAll('_', ' ')
-                    : _title,
+                : _title,
         description: _description,
         startDate: _startDate,
         times: _selectedTimes,
@@ -181,14 +179,14 @@ class _AddReminderScreenState extends State<AddReminderScreen> {
         medication: _selectedMedication?.name,
         frequency:
             _selectedType == ReminderType.medication ? _selectedFrequency : null,
-        isRecurring: _isRecurring,
         doctorName: _doctorName,
         appointmentDate: _appointmentDate,
         appointmentTime: _appointmentTime,
         clinicOrHospitalName: _clinicOrHospitalName,
         location: _location,
         reminderAlerts: reminderAlerts,
-        healthCheckType: _healthCheckType,
+        followUpPeriod: _followUpPeriod,
+        followUpDuration: _followUpDuration,
       );
       Provider.of<ReminderProvider>(context, listen: false)
           .addReminder(newReminder);
@@ -243,7 +241,7 @@ class _AddReminderScreenState extends State<AddReminderScreen> {
                         style: Theme.of(context).textTheme.titleLarge),
                     SizedBox(height: 10.h),
                     DropdownButtonFormField<ReminderType>(
-                      value: _selectedType,
+                      initialValue: _selectedType,
                       items: ReminderType.values.map((type) {
                         return DropdownMenuItem<ReminderType>(
                           value: type,
@@ -268,7 +266,7 @@ class _AddReminderScreenState extends State<AddReminderScreen> {
                               style: Theme.of(context).textTheme.titleLarge),
                           SizedBox(height: 10.h),
                           DropdownButtonFormField<Medication>(
-                            value: _selectedMedication,
+                            initialValue: _selectedMedication,
                             hint: const Text('Select Medication'),
                             items: medications.map((med) {
                               return DropdownMenuItem<Medication>(
@@ -310,7 +308,7 @@ class _AddReminderScreenState extends State<AddReminderScreen> {
                               style: Theme.of(context).textTheme.titleLarge),
                           SizedBox(height: 10.h),
                           DropdownButtonFormField<MedicationFrequency>(
-                            value: _selectedFrequency,
+                            initialValue: _selectedFrequency,
                             items: MedicationFrequency.values.map((frequency) {
                               return DropdownMenuItem<MedicationFrequency>(
                                 value: frequency,
@@ -453,7 +451,7 @@ class _AddReminderScreenState extends State<AddReminderScreen> {
                                 SizedBox(width: 10.w),
                                 Expanded(
                                   child: DropdownButtonFormField<String>(
-                                    value: alert['unit'],
+                                    initialValue: alert['unit'],
                                     items: ['days', 'hours']
                                         .map<DropdownMenuItem<String>>(
                                             (String value) {
@@ -487,34 +485,24 @@ class _AddReminderScreenState extends State<AddReminderScreen> {
                           SizedBox(height: 20.h),
                         ],
                       ),
-                    if (_selectedType == ReminderType.health_monitoring)
+                    if (_selectedType == ReminderType.toComeAgain)
                       Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('Health Check Type',
-                                style: Theme.of(context).textTheme.titleLarge),
-                            SizedBox(height: 10.h),
-                            DropdownButtonFormField<HealthCheckType>(
-                              value: _healthCheckType,
-                              items: HealthCheckType.values.map((type) {
-                                return DropdownMenuItem<HealthCheckType>(
-                                  value: type,
-                                  child: Text(type.toString()
-                                      .split('.')
-                                      .last
-                                      .replaceAll('_', ' ')
-                                      .toUpperCase()),
-                                );
-                              }).toList(),
-                              onChanged: (value) {
-                                setState(() {
-                                  _healthCheckType = value!;
-                                });
-                              },
-                              decoration: const InputDecoration(
-                                  border: OutlineInputBorder()),
-                            ),
-                            SizedBox(height: 20.h),
+                            TextFormField(
+                            decoration: const InputDecoration(
+                                labelText: 'Title', border: OutlineInputBorder()),
+                            validator: (value) {
+                              if (value == null || value.isEmpty) {
+                                return 'Please enter a title';
+                              }
+                              return null;
+                            },
+                            onSaved: (value) {
+                              _title = value!;
+                            },
+                          ),
+                          SizedBox(height: 20.h),
                             TextFormField(
                               decoration: const InputDecoration(
                                   labelText: 'Description (Optional)',
@@ -527,77 +515,59 @@ class _AddReminderScreenState extends State<AddReminderScreen> {
                             Row(
                               children: <Widget>[
                                 Expanded(
-                                  child: InkWell(
-                                    onTap: () => _selectDate(context),
-                                    child: InputDecorator(
-                                      decoration: const InputDecoration(
-                                        labelText: 'Start Date',
-                                        border: OutlineInputBorder(),
-                                      ),
-                                      child: Text(
-                                          '${_startDate.toLocal()}'.split(' ')[0]),
-                                    ),
-                                  ),
+                                  child: TextFormField(
+                                decoration: const InputDecoration(
+                                  labelText: 'Period',
+                                  border: OutlineInputBorder(),
+                                ),
+                                keyboardType: TextInputType.number,
+                                inputFormatters: <TextInputFormatter>[
+                                  FilteringTextInputFormatter.digitsOnly
+                                ], 
+                                onSaved: (value) {
+                                _followUpPeriod = value;
+                                },
+                              ),                                  
                                 ),
                                 SizedBox(width: 20.w),
                                 Expanded(
-                                  child: InkWell(
-                                    onTap: () => _selectTime(context, 0),
-                                    child: InputDecorator(
-                                      decoration: const InputDecoration(
-                                        labelText: 'Time',
-                                        border: OutlineInputBorder(),
-                                      ),
-                                      child: Text(_selectedTimes[0].format(context)),
-                                    ),
+                                  child: DropdownButtonFormField<String>(
+                                    initialValue: _followUpDuration,
+                                    items: ['days', 'weeks', 'months'].map((String value) {
+                                      return DropdownMenuItem<String>(
+                                        value: value,
+                                        child: Text(value),
+                                      );
+                                    }).toList(),
+                                    onChanged: (String? newValue) {
+                                      setState(() {
+                                        _followUpDuration = newValue;
+                                      });
+                                    },
+                                    decoration: const InputDecoration(
+                                        border: OutlineInputBorder()),
                                   ),
                                 ),
                               ],
                             ),
                           ]),
-                    if (_selectedType != ReminderType.medication &&
-                        _selectedType != ReminderType.appointment &&
-                        _selectedType != ReminderType.health_monitoring)
-                      TextFormField(
-                        decoration: const InputDecoration(
-                            labelText: 'Title', border: OutlineInputBorder()),
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return 'Please enter a title';
-                          }
-                          return null;
-                        },
-                        onSaved: (value) {
-                          _title = value!;
-                        },
-                      ),
-                    SizedBox(height: 20.h),
-                    SwitchListTile(
-                      title: const Text('Recurring Every Day'),
-                      value: _isRecurring,
-                      onChanged: (value) {
-                        setState(() {
-                          _isRecurring = value;
-                        });
-                      },
-                    ),
                     SizedBox(height: 30.h),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: [
                         ElevatedButton(
                           onPressed: _submitForm,
-                          child: const Text('Add Reminder'),
                           style: buttonStyle,
+                          child: const Text('Add Reminder'),
                         ),
                         ElevatedButton(
                           onPressed: () => Navigator.of(context).pop(),
-                          child: const Text('Cancel',
-                              style: TextStyle(color: Colors.white)),
                           style: buttonStyle.copyWith(
                             backgroundColor:
-                                MaterialStateProperty.all(Colors.red),
+                                WidgetStateProperty.all(Colors.red),
                           ),
+                          child: const Text('Cancel',
+                              style: TextStyle(color: Colors.white)),
                         ),
                       ],
                     ),

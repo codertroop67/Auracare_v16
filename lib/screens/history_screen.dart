@@ -5,6 +5,7 @@ import 'package:myapp/screens/faq_screen.dart';
 import 'package:myapp/screens/home_screen.dart';
 import 'package:myapp/screens/map_screen.dart';
 import 'package:myapp/screens/settings_screen.dart';
+import 'package:myapp/text.dart';
 import 'package:myapp/widgets/bottom_nav_bar.dart';
 import 'package:provider/provider.dart';
 
@@ -45,6 +46,8 @@ class _HistoryScreenState extends State<HistoryScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final appTexts = AppTexts.of(context);
+
     return Scaffold(
       backgroundColor: const Color(0xFFF3E5F5), // Light purple background
       appBar: AppBar(
@@ -58,10 +61,10 @@ class _HistoryScreenState extends State<HistoryScreen> {
             bottomRight: Radius.circular(20.0),
           ),
         ),
-        title: const Center(
+        title: Center(
           child: Text(
-            'Fall History',
-            style: TextStyle(
+            appTexts.fallHistory,
+            style: const TextStyle(
               fontSize: 24,
               fontWeight: FontWeight.bold,
               color: Colors.white,
@@ -87,7 +90,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                             ),
                             const SizedBox(height: 20),
                             Text(
-                              'No Events Yet',
+                              appTexts.noEventsYet,
                               style: TextStyle(
                                 fontSize: 22,
                                 fontWeight: FontWeight.bold,
@@ -96,7 +99,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                             ),
                             const SizedBox(height: 8),
                             Text(
-                              'Fall detection events will appear here.',
+                              appTexts.fallDetectionEventsWillAppearHere,
                               style: TextStyle(
                                 fontSize: 16,
                                 color: Colors.grey[600],
@@ -157,7 +160,9 @@ class _HistoryScreenState extends State<HistoryScreen> {
                               subtitle: Padding(
                                 padding: const EdgeInsets.only(top: 4.0),
                                 child: Text(
-                                  event.status,
+                                  event.status == 'Dismissed'
+                                      ? appTexts.dismissed
+                                      : event.status,
                                   style: TextStyle(
                                     fontSize: 14,
                                     color: event.status == 'Dismissed'
@@ -200,7 +205,9 @@ class _HistoryScreenState extends State<HistoryScreen> {
                   child: ElevatedButton.icon(
                     onPressed: () => Navigator.of(context).pop(),
                     icon: const Icon(Icons.arrow_back, color: Colors.white),
-                    label: const Text('Back', style: TextStyle(fontSize: 16, color: Colors.white)),
+                    label: Text(appTexts.back,
+                        style: 
+                            const TextStyle(fontSize: 16, color: Colors.white)),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(0xFF8E44AD),
                       shape: RoundedRectangleBorder(
@@ -218,7 +225,9 @@ class _HistoryScreenState extends State<HistoryScreen> {
                           .clearHistory();
                     },
                     icon: const Icon(Icons.delete_sweep, color: Colors.white),
-                    label: const Text('Clear History', style: TextStyle(fontSize: 16, color: Colors.white)),
+                    label: Text(appTexts.clearHistory,
+                        style: 
+                            const TextStyle(fontSize: 16, color: Colors.white)),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.redAccent,
                       shape: RoundedRectangleBorder(

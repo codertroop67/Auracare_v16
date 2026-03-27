@@ -10,6 +10,13 @@ import 'package:myapp/widgets/bottom_nav_bar.dart';
 import 'package:myapp/widgets/date_picker.dart';
 import 'package:provider/provider.dart';
 
+class _TimedReminder {
+  final Reminder reminder;
+  final TimeOfDay time;
+
+  _TimedReminder(this.reminder, this.time);
+}
+
 class ReminderScreen extends StatefulWidget {
   const ReminderScreen({super.key});
 
@@ -97,14 +104,14 @@ class _ReminderScreenState extends State<ReminderScreen> {
                 SizedBox(height: 16.h),
                 _buildDialogButton(
                   context,
-                  'Health Monitoring',
-                  Icons.monitor_heart,
+                  'To Come Again',
+                  Icons.update,
                   () {
                     Navigator.of(context).pop();
                     Navigator.of(context).push(
                       MaterialPageRoute(
                         builder: (context) => const AddReminderScreen(
-                          reminderType: ReminderType.health_monitoring,
+                          reminderType: ReminderType.toComeAgain,
                         ),
                       ),
                     );
@@ -130,6 +137,56 @@ class _ReminderScreenState extends State<ReminderScreen> {
           borderRadius: BorderRadius.circular(12.0.r),
         ),
       ),
+    );
+  }
+
+  bool _isReminderScheduledForDate(Reminder reminder, DateTime date) {
+    final checkDate = DateTime(date.year, date.month, date.day);
+
+    if (reminder.type == ReminderType.appointment) {
+      if (reminder.appointmentDate == null) return false;
+      final appointmentDate = DateTime(reminder.appointmentDate!.year, reminder.appointmentDate!.month, reminder.appointmentDate!.day);
+      return checkDate.isAtSameMomentAs(appointmentDate);
+    }
+
+    final startDate = DateTime(reminder.startDate.year, reminder.startDate.month, reminder.startDate.day);
+
+    if (checkDate.isBefore(startDate)) {
+      return false;
+    }
+
+    return checkDate.isAtSameMomentAs(startDate);
+  }
+
+  void _showReminderDetailsDialog(Reminder reminder, TimeOfDay time) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text(reminder.title),
+          content: SingleChildScrollView(
+            child: ListBody(
+              children: <Widget>[
+                if (reminder.medication != null)
+                  Text('Medication: ${reminder.medication}'),
+                if (reminder.description != null)
+                  Text('Description: ${reminder.description}'),
+                Text('Time: ${time.format(context)}'),
+                if(reminder.frequency != null)
+                  Text('Frequency: ${reminder.frequency.toString().split('.').last}'),
+              ],
+            ),
+          ),
+          actions: <Widget>[
+            TextButton(
+              child: const Text('Close'),
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+            ),
+          ],
+        );
+      },
     );
   }
 
@@ -173,36 +230,45 @@ class _ReminderScreenState extends State<ReminderScreen> {
               Expanded(
                 child: Consumer<ReminderProvider>(
                   builder: (context, provider, child) {
-                    final reminders = provider.reminders.where((reminder) {
-                      if (reminder.isRecurring) {
-                        return reminder.startDate.isBefore(_selectedDate) ||
-                            reminder.startDate.isAtSameMomentAs(_selectedDate);
-                      } else {
-                        return reminder.startDate.year == _selectedDate.year &&
-                            reminder.startDate.month == _selectedDate.month &&
-                            reminder.startDate.day == _selectedDate.day;
-                      }
-                    }).toList();
+                    final reminders = provider.reminders
+                        .where((r) => _isReminderScheduledForDate(r, _selectedDate))
+                        .toList();
 
-                    if (reminders.isEmpty) {
+                    final timedReminders = <_TimedReminder>[];
+                    for (final reminder in reminders) {
+                      for (final time in reminder.times) {
+                        timedReminders.add(_TimedReminder(reminder, time));
+                      }
+                    }
+
+                    timedReminders.sort((a, b) {
+                      final aTime = a.time.hour * 60 + a.time.minute;
+                      final bTime = b.time.hour * 60 + b.time.minute;
+                      return aTime.compareTo(bTime);
+                    });
+
+                    if (timedReminders.isEmpty) {
                       return const Center(
                           child: Text('No reminders for this date.'));
                     }
                     return ListView.builder(
-                      itemCount: reminders.length,
+                      itemCount: timedReminders.length,
                       itemBuilder: (context, index) {
-                        final reminder = reminders[index];
+                        final timedReminder = timedReminders[index];
+                        final reminder = timedReminder.reminder;
+                        final time = timedReminder.time;
                         return Card(
                           margin: EdgeInsets.symmetric(
                               vertical: 8.h, horizontal: 16.w),
                           elevation: 4,
                           child: ListTile(
+                            onTap: () => _showReminderDetailsDialog(reminder, time),
                             leading: Icon(
                               reminder.type == ReminderType.medication
                                   ? Icons.medical_services
                                   : reminder.type == ReminderType.appointment
                                       ? Icons.event
-                                      : Icons.monitor_heart,
+                                      : Icons.update,
                               color: Theme.of(context).primaryColor,
                               size: 32.sp,
                             ),
@@ -223,24 +289,10 @@ class _ReminderScreenState extends State<ReminderScreen> {
                                     'Description: ${reminder.description}',
                                     style: Theme.of(context).textTheme.bodyMedium,
                                   ),
-                                ...reminder.times.map((time) => Text(
-                                      'Time: ${time.format(context)}',
-                                      style: Theme.of(context).textTheme.bodyMedium,
-                                    )),
-                                if (reminder.type == ReminderType.medication) ...[
-                                  SizedBox(height: 4.h),
-                                  Text(
-                                    'Frequency: ${reminder.frequency.toString().split('.').last}',
-                                    style: Theme.of(context).textTheme.bodyMedium,
-                                  ),
-                                ],
-                                if (reminder.isRecurring) ...[
-                                  SizedBox(height: 4.h),
-                                  Text(
-                                    'Recurring: Yes',
-                                    style: Theme.of(context).textTheme.bodyMedium,
-                                  ),
-                                ],
+                                Text(
+                                  'Time: ${time.format(context)}',
+                                  style: Theme.of(context).textTheme.bodyMedium,
+                                ),
                               ],
                             ),
                             trailing: IconButton(
@@ -251,7 +303,6 @@ class _ReminderScreenState extends State<ReminderScreen> {
                                     .removeReminder(reminder);
                               },
                             ),
-                            isThreeLine: true,
                           ),
                         );
                       },

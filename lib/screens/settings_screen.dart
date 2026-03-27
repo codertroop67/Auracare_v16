@@ -75,7 +75,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         ),
         title: Center(
           child: Text(
-            'Settings',
+            appTexts.settings,
             style: TextStyle(
               fontSize: 24.sp,
               fontWeight: FontWeight.bold,
@@ -92,16 +92,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
           return ListView(
             padding: EdgeInsets.all(16.0.w),
             children: [
-              _buildSectionHeader(context, 'Appearance'),
+              _buildSectionHeader(context, appTexts.selectMode),
               _buildDarkModeTile(context, themeProvider, appTexts),
               Divider(height: 30.h),
-              _buildSectionHeader(context, 'Language'),
+              _buildSectionHeader(context, appTexts.language),
               _buildLanguageSelection(context),
               Divider(height: 30.h),
-              _buildSectionHeader(context, 'Emergency Countdown'),
+              _buildSectionHeader(context, appTexts.emergencyCountdown),
               _buildCountdownSlider(context),
               Divider(height: 30.h),
-              _buildSectionHeader(context, 'Emergency Contacts'),
+              _buildSectionHeader(context, appTexts.emergencyContacts),
               _buildEmergencyContacts(context),
             ],
           );
@@ -134,7 +134,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
     return SwitchListTile(
       title: Text(
-        'Dark Mode',
+        appTexts.darkMode,
         style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w500),
       ),
       secondary: Icon(Icons.dark_mode, color: Colors.grey[600]),
@@ -183,6 +183,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   Widget _buildCountdownSlider(BuildContext context) {
     final settingsProvider = Provider.of<SettingsProvider>(context);
+    final appTexts = AppTexts.of(context);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -190,7 +191,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 16.0.w),
           child: Text(
-            'Countdown: ${settingsProvider.countdownDuration.toInt()} seconds',
+            '${appTexts.countdown}: ${settingsProvider.countdownDuration.toInt()} ${appTexts.seconds}',
             style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w500),
           ),
         ),
@@ -212,6 +213,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   Widget _buildEmergencyContacts(BuildContext context) {
     final settingsProvider = Provider.of<SettingsProvider>(context);
+    final appTexts = AppTexts.of(context);
 
     return Column(
       children: [
@@ -234,11 +236,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
           },
         ),
         ListTile(
-          title: const Text('Add New Contact'),
+          title: Text(appTexts.addNewContact),
           trailing: ElevatedButton.icon(
             onPressed: () => _showAddContactDialog(context, settingsProvider),
             icon: const Icon(Icons.add, color: Colors.white),
-            label: const Text('Add', style: TextStyle(color: Colors.white)),
+            label: Text(appTexts.add, style: const TextStyle(color: Colors.white)),
             style: ElevatedButton.styleFrom(
               backgroundColor: const Color(0xFF8E44AD),
             ),
@@ -252,6 +254,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       BuildContext context, SettingsProvider settingsProvider) {
     _nameController.clear();
     _phoneNumber = '';
+    final appTexts = AppTexts.of(context);
 
     showDialog(
       context: context,
@@ -260,7 +263,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20.r),
           ),
-          title: const Text('Add Contact'),
+          title: Text(appTexts.addContact),
           content: SizedBox(
             width: double.maxFinite,
             child: SingleChildScrollView(
@@ -270,8 +273,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   TextField(
                     controller: _nameController,
                     decoration: InputDecoration(
-                      labelText: 'Name',
-                      hintText: 'Enter name',
+                      labelText: appTexts.name,
+                      hintText: appTexts.enterName,
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.all(Radius.circular(10.0.r)),
                       ),
@@ -280,7 +283,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   SizedBox(height: 16.h),
                   IntlPhoneField(
                     decoration: InputDecoration(
-                      labelText: 'Phone Number',
+                      labelText: appTexts.phoneNumber,
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.all(Radius.circular(10.0.r)),
                       ),
@@ -298,7 +301,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
           actions: [
             TextButton(
-              child: const Text('Cancel'),
+              child: Text(appTexts.cancel),
               onPressed: () {
                 Navigator.of(context).pop();
               },
@@ -316,7 +319,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 backgroundColor: const Color(0xFF6A007A),
                 foregroundColor: Colors.white,
               ),
-              child: const Text('Save'),
+              child: Text(appTexts.save),
             ),
           ],
         );

@@ -10,6 +10,7 @@ import 'package:myapp/history_provider.dart';
 import 'package:myapp/screens/history_screen.dart';
 import 'package:myapp/services/sensor_service.dart';
 import 'package:myapp/settings_provider.dart';
+import 'package:myapp/text.dart';
 import 'package:myapp/widgets/bottom_nav_bar.dart';
 import 'package:myapp/screens/faq_screen.dart';
 import 'package:myapp/screens/settings_screen.dart';
@@ -32,7 +33,7 @@ class _SOSScreenState extends State<SOSScreen> {
   int _countdown = 10;
   LocationData? _locationData;
   final Location _location = Location();
-  int _selectedIndex = 1;
+  int _selectedIndex = -1;
   final AudioPlayer _audioPlayer = AudioPlayer();
   final Telephony telephony = Telephony.instance;
 
@@ -135,6 +136,7 @@ class _SOSScreenState extends State<SOSScreen> {
   Future<void> _sendSmsMessage() async {
     final settingsProvider = Provider.of<SettingsProvider>(context, listen: false);
     final contacts = settingsProvider.contacts;
+    final appTexts = AppTexts.of(context);
 
     if (contacts.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -143,7 +145,7 @@ class _SOSScreenState extends State<SOSScreen> {
       return;
     }
 
-    String messageText = "Please check on me, a fall has been detected.";
+    String messageText = "${appTexts.fallDetected}. Please check on me.";
     if (_locationData != null) {
       messageText +=
           "\nMy location: https://www.google.com/maps/search/?api=1&query=${_locationData!.latitude},${_locationData!.longitude}";
@@ -157,12 +159,12 @@ class _SOSScreenState extends State<SOSScreen> {
       }
       developer.log("SMS sent");
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("Alert SMS sent successfully.")),
+        SnackBar(content: Text(appTexts.fallAlertSent)),
       );
     } catch (error) {
       developer.log('Error sending SMS: $error');
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("Failed to send alert SMS: $error")),
+        SnackBar(content: Text("${appTexts.failedToSendFallAlert}: $error")),
       );
     }
   }
@@ -248,6 +250,7 @@ class _SOSScreenState extends State<SOSScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final appTexts = AppTexts.of(context);
     return ScreenUtilInit(
       designSize: const Size(360, 690),
       minTextAdapt: true,
@@ -270,7 +273,7 @@ class _SOSScreenState extends State<SOSScreen> {
                   ),
                   title: Center(
                     child: Text(
-                      'Fall Detection',
+                      appTexts.fallDetection,
                       style: TextStyle(
                         fontSize: 24.sp,
                         fontWeight: FontWeight.bold,
@@ -344,7 +347,7 @@ class _SOSScreenState extends State<SOSScreen> {
                               ),
                               SizedBox(height: 16.h),
                               Text(
-                                isDetectionOn ? 'Detection ON' : 'Detection OFF',
+                                isDetectionOn ? appTexts.detectionON : appTexts.detectionOFF,
                                 style: TextStyle(
                                   fontSize: 22.sp,
                                   fontWeight: FontWeight.bold,
@@ -372,7 +375,7 @@ class _SOSScreenState extends State<SOSScreen> {
                               const Icon(Icons.speed, color: Colors.black54),
                               SizedBox(width: 8.w),
                               Text(
-                                'Total Accel: ${_totalAccel.toStringAsFixed(2)} m/s²',
+                                '${appTexts.totalAccel}: ${_totalAccel.toStringAsFixed(2)} m/s²',
                                 style: TextStyle(
                                   fontSize: 16.sp,
                                   color: Colors.black87,
@@ -394,7 +397,7 @@ class _SOSScreenState extends State<SOSScreen> {
                         },
                         icon: const Icon(Icons.history, color: Colors.white),
                         label: Text(
-                          'View Fall History',
+                          appTexts.viewFallHistory,
                           style: TextStyle(
                               fontSize: 16.sp,
                               fontWeight: FontWeight.bold,
@@ -423,7 +426,7 @@ class _SOSScreenState extends State<SOSScreen> {
                         Icon(Icons.warning, color: Colors.red, size: 80.sp),
                         SizedBox(height: 20.h),
                         Text(
-                          'FALL DETECTED',
+                          appTexts.fallDetected,
                           style: TextStyle(
                             fontSize: 32.sp,
                             fontWeight: FontWeight.bold,
@@ -441,7 +444,7 @@ class _SOSScreenState extends State<SOSScreen> {
                         ),
                         SizedBox(height: 10.h),
                         Text(
-                          'seconds until alert',
+                          appTexts.secondsUntilAlert,
                           style: TextStyle(
                             fontSize: 18.sp,
                             color: Colors.white70,
@@ -459,7 +462,7 @@ class _SOSScreenState extends State<SOSScreen> {
                                 vertical: 16.h, horizontal: 64.w),
                           ),
                           child: Text(
-                            "I'M OKAY",
+                            appTexts.imOkay,
                             style: TextStyle(
                               fontSize: 22.sp,
                               fontWeight: FontWeight.bold,

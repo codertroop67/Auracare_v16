@@ -76,88 +76,86 @@ class _InfoScreenState extends State<InfoScreen> {
           children: [
             _buildHeader(context, appTexts),
             const SizedBox(height: 30),
-            _buildSectionTitle(context, "What's New"),
+            _buildSectionTitle(context, appTexts.whatsNew),
             _buildInfoCard(
               context,
               icon: Icons.new_releases,
-              title: 'Version 1.0.0',
-              subtitle:
-                  'Initial release with exciting new features to help you on your journey.',
+              title: appTexts.version,
+              subtitle: appTexts.initialRelease,
               isJustified: true,
             ),
             const SizedBox(height: 20),
-            _buildSectionTitle(context, "About AuraCare"),
+            _buildSectionTitle(context, appTexts.aboutAuraCare),
             _buildInfoCard(
               context,
               icon: Icons.info_outline,
-              title: 'Our Mission',
-              subtitle:
-                  'AuraCare is your personal companion for a healthier and happier life. We provide tools and resources to support your well-being, from medication reminders to mental wellness exercises.',
+              title: appTexts.ourMission,
+              subtitle: appTexts.ourMissionStatement,
             ),
             const SizedBox(height: 20),
-            _buildSectionTitle(context, "Privacy Policy"),
+            _buildSectionTitle(context, appTexts.privacyPolicy),
             _buildExpansionTile(context,
                 icon: Icons.privacy_tip,
-                title: 'Privacy Policy',
+                title: appTexts.privacyPolicy,
                 children: [
-                  const Text(
-                    'Your privacy is our priority. All data you enter is stored locally on your device and is never collected or shared by us. Your information remains entirely under your control.',
-                    style: TextStyle(fontSize: 16),
+                  Text(
+                    appTexts.privacyPolicyStatement,
+                    style: const TextStyle(fontSize: 16),
                     textAlign: TextAlign.justify,
                   ),
                 ]),
             const SizedBox(height: 20),
-            _buildSectionTitle(context, "Terms of Service"),
+            _buildSectionTitle(context, appTexts.termsOfService),
             _buildExpansionTile(
               context,
               icon: Icons.gavel,
-              title: 'Terms of Service',
+              title: appTexts.termsOfService,
               children: [
-                const Text(
-                  'By using AuraCare, you agree to these terms.',
-                  style: TextStyle(fontSize: 16),
+                Text(
+                  appTexts.termsOfServiceStatement,
+                  style: const TextStyle(fontSize: 16),
                   textAlign: TextAlign.justify,
                 ),
                 const SizedBox(height: 16),
-                const Text(
-                  '1. No User Accounts',
-                  style: TextStyle(
+                Text(
+                  appTexts.noUserAccounts,
+                  style: const TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
                 const SizedBox(height: 8),
-                const Text(
-                  'This app works without a user account. All data is stored on your device.',
-                  style: TextStyle(fontSize: 16),
+                Text(
+                  appTexts.noUserAccountsStatement,
+                  style: const TextStyle(fontSize: 16),
                   textAlign: TextAlign.justify,
                 ),
                 const SizedBox(height: 16),
-                const Text(
-                  '2. Medical Disclaimer',
-                  style: TextStyle(
+                Text(
+                  appTexts.medicalDisclaimer,
+                  style: const TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
                 const SizedBox(height: 8),
-                const Text(
-                  'This app is for informational purposes only and is not a substitute for professional medical advice. Always consult a healthcare provider for medical concerns.',
-                  style: TextStyle(fontSize: 16),
+                Text(
+                  appTexts.medicalDisclaimerStatement,
+                  style: const TextStyle(fontSize: 16),
                   textAlign: TextAlign.justify,
                 ),
                 const SizedBox(height: 16),
-                const Text(
-                  '3. Limitation of Liability',
-                  style: TextStyle(
+                Text(
+                  appTexts.limitationOfLiability,
+                  style: const TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
                 const SizedBox(height: 8),
-                const Text(
-                  'You are responsible for your use of this app. We are not liable for any issues that may arise from its use.',
-                  style: TextStyle(fontSize: 16),
+                Text(
+                  appTexts.limitationOfLiabilityStatement,
+                  style: const TextStyle(fontSize: 16),
                   textAlign: TextAlign.justify,
                 ),
               ],
@@ -190,7 +188,7 @@ class _InfoScreenState extends State<InfoScreen> {
                 ),
           ),
           Text(
-            'Version 1.0.0',
+            appTexts.version,
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                   color: Colors.grey[600],
                   fontSize: 14,
